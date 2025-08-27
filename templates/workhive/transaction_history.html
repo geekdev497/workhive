@@ -1,0 +1,26 @@
+<!-- templates/workhive/transaction_history.html -->
+<h2>Your Transaction History</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Description</th>
+      <th>Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for txn in transactions %}
+      <tr>
+        <td>{{ txn.timestamp|date:"M d, Y H:i" }}</td>
+        <td>{{ txn.description }}</td>
+        <td>
+          {% if txn.amount > 0 %}
+            <span style="color: green;">+{{ txn.amount }}</span>
+          {% else %}
+            <span style="color: red;">{{ txn.amount }}</span>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>

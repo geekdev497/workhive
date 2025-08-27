@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}WorkHive{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <header class="bg-white shadow">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-bold text-blue-600">WorkHive</a>
+            {% block nav %}
+                <nav>
+                    <a href="{% url 'login' %}" class="text-gray-700 hover:text-blue-600 mr-4">Login</a>
+                    <a href="{% url 'signup' %}" class="text-gray-700 hover:text-blue-600">Sign Up</a>
+                </nav>
+            {% endblock %}
+        </div>
+    </header>
+    <main class="flex-1 container mx-auto px-4 py-8">
+        {% block content %}
+        <!-- Page content goes here -->
+        {% endblock %}
+    </main>
+    <footer class="bg-white border-t py-4 mt-8 text-center text-gray-500 text-sm">
+        &copy; {{ year|default:"2025" }} WorkHive. All rights reserved.
+    </footer>
+</body>
+</html>
